@@ -9,14 +9,21 @@ let package = Package(
     products: [
         .library(
             name: "PradoIronSourceAdapter",
-            targets: ["PradoIronSourceAdapter"]
+            targets: ["PradoIronSourceAdapterTarget"]
         )
     ],
     dependencies: [
         // Dependency on core SDK
-        .package(url: "https://github.com/Prado-SDK/core-sdk-swift-package.git", from: "10.1.3")
+        .package(url: "https://github.com/Prado-SDK/prado-sdk-swift-package.git", from: "10.1.3")
     ],
     targets: [
+        .target(
+            name: "PradoIronSourceAdapterTarget",
+            dependencies: [
+                .product(name: "PradoSDK", package: "prado-sdk-swift-package"),
+                "PradoIronSourceAdapter"
+            ]
+        ),
         .binaryTarget(
             name: "PradoIronSourceAdapter",
             path: "XCFramework/PradoIronSourceAdapter.xcframework"

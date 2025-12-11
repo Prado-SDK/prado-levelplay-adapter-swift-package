@@ -1,0 +1,77 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.0.3 effective-5.10 (swiftlang-6.0.3.1.10 clang-1600.0.30.1)
+// swift-module-flags: -target arm64-apple-ios12.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-bare-slash-regex -module-name PradoIronSourceAdapter
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface
+import Foundation
+import IronSource
+@_exported import PradoIronSourceAdapter
+import PradoSDK
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_inheritsConvenienceInitializers @objc(PradoIronSourceSDKInfo) public class PradoIronSourceSDKInfo : ObjectiveC.NSObject {
+  public static func getSdkVersion() -> Swift.String
+  public static func networkSDKVersion() -> Swift.String
+  public static func adapterSDKVersion() -> Swift.String
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(ISPradoCustomAdapter) public class ISPradoCustomAdapter : IronSource.ISBaseNetworkAdapter, PradoSDK.PradoInitDelegate {
+  @objc override dynamic public func `init`(_ adData: IronSource.ISAdData!, delegate: (any IronSource.ISNetworkInitializationDelegate)!)
+  public func initSDK(adData: IronSource.ISAdData!, delegate: (any IronSource.ISNetworkInitializationDelegate)!)
+  @objc public func onInitSuccess()
+  @objc public func onInitError(_ error: Swift.String)
+  @objc override dynamic public func networkSDKVersion() -> Swift.String!
+  @objc override dynamic public func adapterVersion() -> Swift.String!
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(ISPradoCustomInterstitial) public class ISPradoCustomInterstitial : IronSource.ISBaseInterstitial, PradoSDK.PradoInterstitialDelegate {
+  @objc override dynamic public func loadAd(with adData: IronSource.ISAdData, delegate: any IronSource.ISInterstitialAdDelegate)
+  @objc override dynamic public func showAd(with viewController: UIKit.UIViewController, adData: IronSource.ISAdData, delegate: any IronSource.ISInterstitialAdDelegate)
+  @objc override dynamic public func isAdAvailable(with adData: IronSource.ISAdData) -> Swift.Bool
+  @objc public func onInterstitialAdLoaded(pradoInterstitialAd: PradoSDK.PradoInterstitialAd)
+  @objc public func onInterstitialAdFailedToLoad(pradoError: PradoSDK.PradoError)
+  @objc public func onInterstitialAdShown(pradoInterstitialAd: PradoSDK.PradoInterstitialAd)
+  @objc public func onInterstitialAdFailedToShow(pradoInterstitialAd: PradoSDK.PradoInterstitialAd, pradoError: PradoSDK.PradoError)
+  @objc public func onInterstitialImpression(pradoInterstitialAd: PradoSDK.PradoInterstitialAd)
+  @objc public func onInterstitialAdClosed(pradoInterstitialAd: PradoSDK.PradoInterstitialAd)
+  @objc override dynamic public init(_ providerConfig: IronSource.ISAdapterConfig)
+  @objc override dynamic public init(adFormat: Swift.String, adapterConfig: IronSource.ISAdapterConfig)
+  @objc override dynamic public init(adFormat: Swift.String, adapterConfig: IronSource.ISAdapterConfig, adUnitObjectId: Foundation.UUID?)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(ISPradoCustomRewardedVideo) public class ISPradoCustomRewardedVideo : IronSource.ISBaseRewardedVideo, PradoSDK.PradoRewardedDelegate {
+  @objc override dynamic public func loadAd(with adData: IronSource.ISAdData, delegate: any IronSource.ISRewardedVideoAdDelegate)
+  @objc override dynamic public func showAd(with viewController: UIKit.UIViewController, adData: IronSource.ISAdData, delegate: any IronSource.ISRewardedVideoAdDelegate)
+  @objc override dynamic public func isAdAvailable(with adData: IronSource.ISAdData) -> Swift.Bool
+  @objc public func onRewardedAdLoaded(pradoRewardedAd: PradoSDK.PradoRewardedAd)
+  @objc public func onRewardedAdFailedToLoad(pradoError: PradoSDK.PradoError)
+  @objc public func onRewardedAdShown(pradoRewardedAd: PradoSDK.PradoRewardedAd)
+  @objc public func onRewardedAdFailedToShow(pradoRewardedAd: PradoSDK.PradoRewardedAd, pradoError: PradoSDK.PradoError)
+  @objc public func onRewardedImpression(pradoRewardedAd: PradoSDK.PradoRewardedAd)
+  @objc public func onRewardReceived(pradoRewardedAd: PradoSDK.PradoRewardedAd)
+  @objc public func onRewardedAdClosed(pradoRewardedAd: PradoSDK.PradoRewardedAd)
+  @objc override dynamic public init(_ providerConfig: IronSource.ISAdapterConfig)
+  @objc override dynamic public init(adFormat: Swift.String, adapterConfig: IronSource.ISAdapterConfig)
+  @objc override dynamic public init(adFormat: Swift.String, adapterConfig: IronSource.ISAdapterConfig, adUnitObjectId: Foundation.UUID?)
+  @objc override dynamic public init()
+  @objc deinit
+}
+@_inheritsConvenienceInitializers @objc(ISPradoCustomBanner) public class ISPradoCustomBanner : IronSource.ISBaseBanner, PradoSDK.PradoBannerDelegate {
+  @objc override dynamic public func loadAd(with adData: IronSource.ISAdData, viewController: UIKit.UIViewController, size: IronSource.ISBannerSize, delegate: any IronSource.ISBannerAdDelegate)
+  @objc override dynamic public func destroyAd(with adData: IronSource.ISAdData)
+  @objc public func onBannerAdLoaded(pradoBannerView: PradoSDK.PradoBannerView)
+  @objc public func onBannerAdFailedToLoad(pradoBannerView: PradoSDK.PradoBannerView, error: PradoSDK.PradoError)
+  @objc public func onBannerAdShown(pradoBannerView: PradoSDK.PradoBannerView)
+  @objc public func onBannerAdFailedToShow(pradoBannerView: PradoSDK.PradoBannerView, error: PradoSDK.PradoError)
+  @objc public func onBannerAdImpression(pradoBannerView: PradoSDK.PradoBannerView)
+  @objc public func onBannerAdClosed(pradoBannerView: PradoSDK.PradoBannerView)
+  @objc override dynamic public init(_ providerConfig: IronSource.ISAdapterConfig)
+  @objc override dynamic public init(adFormat: Swift.String, adapterConfig: IronSource.ISAdapterConfig)
+  @objc override dynamic public init(adFormat: Swift.String, adapterConfig: IronSource.ISAdapterConfig, adUnitObjectId: Foundation.UUID?)
+  @objc override dynamic public init()
+  @objc deinit
+}

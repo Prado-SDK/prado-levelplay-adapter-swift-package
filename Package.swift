@@ -14,13 +14,16 @@ let package = Package(
     ],
     dependencies: [
         // Dependency on core SDK
-        .package(url: "https://github.com/Prado-SDK/prado-sdk-swift-package.git", from: "10.1.3")
+        .package(url: "https://github.com/Prado-SDK/prado-sdk-swift-package.git", from: "10.1.3"),
+        // Dependency on mediation network SDK
+        .package(url: "https://github.com/ironsource-mobile/LevelPlay-Swift-Package", from: "9.0.0")
     ],
     targets: [
         .target(
             name: "PradoIronSourceAdapterTarget",
             dependencies: [
                 .product(name: "PradoSDK", package: "prado-sdk-swift-package"),
+                .product(name: "UnityMediationSDK", package: "LevelPlay-Swift-Package"),
                 "PradoIronSourceAdapter"
             ]
         ),

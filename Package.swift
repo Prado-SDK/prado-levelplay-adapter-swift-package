@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "PradoIronSourceAdapter",
     platforms: [
-        .iOS(.v12) // or your minimum supported version
+        .iOS(.v14)
     ],
     products: [
         .library(
@@ -13,12 +13,11 @@ let package = Package(
         )
     ],
     dependencies: [
-        // Dependency on core SDK
-        .package(url: "https://github.com/Prado-SDK/prado-sdk-swift-package.git", from: "10.1.3"),
-        // Dependency on mediation network SDK
-        .package(url: "https://github.com/ironsource-mobile/LevelPlay-Swift-Package", from: "9.0.0")
-    ],
+            .package(url: "https://github.com/Prado-SDK/prado-sdk-swift-package.git", from: "11.0.0"),
+            .package(url: "https://github.com/ironsource-mobile/LevelPlay-Swift-Package", from: "9.0.0")
+        ],
     targets: [
+        
         .target(
             name: "PradoIronSourceAdapterTarget",
             dependencies: [
@@ -29,8 +28,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: "PradoIronSourceAdapter",
-            path: "XCFramework/PradoIronSourceAdapter.xcframework"
+            url: "https://github.com/Prado-SDK/prado-ios-frameworks/raw/refs/heads/main/mediation/ironSource/3.0.0/PradoIronSourceAdapter.zip",
+            checksum: "53356ee5fcdadd8becb154fc1df2ffe7bff9d7937ddeb8b6214b40175fa182f2"
         )
     ]
 )
-
